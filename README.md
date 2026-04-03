@@ -8,103 +8,90 @@ The goal of this project is to **characterize glitch behavior, simulate realisti
 
 ---
 
-## Objectives
-
 ### 1. Temporal & Spectral Characterization
-- Analyze glitch occurrence in time and frequency domains  
-- Identify:
-  - Periodic or quasi-periodic behavior  
-  - Frequency clustering  
-  - Random vs structured patterns  
-- Investigate correlations:
-  - Between glitch types  
-  - Across detectors  
+The first step of this project focuses on understanding **how glitches behave in time and frequency**.
 
-**Goal:** Build a statistical understanding of glitch behavior  
+Some glitch types are not completely random — they may:
+- Repeat after specific time intervals  
+- Appear within certain frequency ranges  
+- Show structured patterns instead of purely stochastic behavior  
+
+In addition, different glitches may not be independent:
+- Some types may co-occur  
+- Others may originate from similar physical or instrumental causes  
+- Patterns may differ across detectors (Hanford, Livingston, Virgo)  
+
+The goal is to carefully track and quantify these behaviors, so that we can:
+- Better understand their origin  
+- Model them statistically  
+- Use this knowledge later in simulations and detection pipelines  
+
+**Goal:** Build a clear and data-driven understanding of glitch behavior  
 
 ---
 
 ### 2. Glitch Generator
-- Develop a generative model that reproduces:
-  - Multiple glitch classes  
-  - Temporal distributions  
-  - Frequency and morphological features  
-- Extend to:
-  - Time-series generation  
-  - Pattern-based simulation  
+Based on the previous analysis, the next step is to develop a **glitch generator**.
 
-**Approaches:**
-- Parametric modeling  
-- Machine learning (VAE / GAN / diffusion models)  
-- Time-series modeling  
+Instead of generating isolated glitches, the idea is to simulate:
+- Different glitch classes  
+- Their typical shapes and frequency characteristics  
+- Their behavior over time (e.g. repetition, clustering, randomness)  
 
-**Goal:** Create a realistic glitch simulation tool  
+This means the generator should be able to reproduce not just *what a glitch looks like*, but also *how glitches appear in sequence*.
+
+Possible approaches include:
+- Statistical/parametric modeling based on extracted distributions  
+- Machine learning generative models (e.g. VAE, GAN, diffusion models)  
+- Time-series modeling techniques  
+
+Such a tool can later be used for:
+- Testing detection pipelines  
+- Injecting realistic noise into data  
+- Improving robustness of ML models  
+
+**Goal:** Create a realistic and behavior-aware glitch simulation framework  
 
 ---
 
 ### 3. Glitch–Signal Confusion Analysis
-- Study how glitches affect:
-  - Binary Black Hole (BBH) detections  
-  - Other GW event types  
-- Identify glitches that:
-  - Mimic real signals  
-  - Bias detection or parameter estimation  
+One of the most critical challenges in gravitational wave detection is that **some glitches can resemble real astrophysical signals**.
 
-**Metrics:**
-- Time-frequency similarity  
-- Signal-to-noise ratio (SNR)  
-- ML classification overlap  
+In this part of the project, we study:
+- Which glitch types mimic specific gravitational wave events  
+- How strongly they interfere with detection pipelines  
+- Whether they bias parameter estimation  
 
-**Goal:** Map glitch types to GW signal confusion  
+Special focus is given to:
+- Binary Black Hole (BBH) signals  
+- Other short-duration transient events  
+
+We compare glitches and real signals using:
+- Time–frequency representations (spectrogram similarity)  
+- Signal-to-noise ratio (SNR) behavior  
+- Machine learning classification overlap  
+
+The goal is to identify **which glitches are most “dangerous”**, meaning most likely to be confused with real signals.
+
+**Goal:** Map glitch types to the GW signals they can mimic and quantify this confusion  
 
 ---
 
 ### 4. Adaptive Detection Pipeline
-- Develop a pipeline that:
-  - Assigns weights to glitch classes  
-  - Improves discrimination between signals and noise  
-- Integrates with:
-  - Machine learning classifiers  
-  - Detection pipelines  
+Finally, the project aims to use all previous knowledge to improve detection.
 
-**Goal:** Increase robustness of gravitational wave detection  
+Instead of treating all glitches equally, we develop a pipeline that:
+- Assigns different importance (weights) to glitch types  
+- Adapts depending on the type of signal we are trying to detect  
 
----
+For example:
+- If a specific glitch is known to mimic BBH signals, it should be treated more carefully  
+- The pipeline can down-weight or flag suspicious regions of the data  
 
-## Methodology
+This can be integrated with:
+- Machine learning classifiers  
+- Existing gravitational wave detection pipelines  
 
-### Data Sources
-- Gravity Spy datasets  
-- Public LIGO/Virgo strain data  
+The idea is to move towards a **more intelligent and context-aware detection system**.
 
-### Analysis Techniques
-- Time-series analysis  
-- Spectrogram-based feature extraction  
-- Statistical modeling  
-
-### Machine Learning
-- Classification  
-- Clustering  
-- Generative modeling  
-
-### Visualization
-- Time–frequency plots  
-- Correlation matrices  
-- Temporal occurrence maps  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-1. Find when the glitches should occur. According to glitch study some glitches might appear a specific beviour (repeting themselves after specific time) or in a specific frequent range or have a random instance. Some other might seem to have a connecting cause or effect that brings them together. Purpose of this target is to track the behaviour of them so good so we can adjust them to simulated gliches or noise.
-2. Glitch Generator: This glich generator will not just generate on type of glitch but a specific behaviour of them and pattern they follow so it can be used in the end as an input for other analysis. (Fit of time series maybe?)
-3. Glitch study per GW event category: Each glitch affects the study gravitational wave events differently. Although all of them might dissrupt them some specific ones can mimic them and confuse detection pipeline. This projects target is to first study and find the caterogies of glitches that mimic specific detections and create a pipeline that according to the type of detection can give certain weights to some glitches that can mimic them and distinguise them.
+**Goal:** Improve the reliability of gravitational wave detection by reducing false positives and better handling glitch contamination  
