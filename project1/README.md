@@ -1,4 +1,4 @@
-### 1. Temporal & Spectral Characterization
+## Temporal & Spectral Characterization
 The first step of this project focuses on understanding **how glitches behave in time and frequency**.
 
 Some glitch types are not completely random — they may:
