@@ -17,5 +17,3 @@ This can be integrated with:
 The idea is to move towards a **more intelligent and context-aware detection system**.
 
 **Goal:** Improve the reliability of gravitational wave detection by reducing false positives and better handling glitch contamination  
-
-Αυτό τώρα εί
